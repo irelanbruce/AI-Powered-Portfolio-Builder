@@ -1,0 +1,34 @@
+[
+  {
+    "number": "01",
+    "title": "AI Business Process Analyzer",
+    "description": "Developed and tested in Copilot Studio. The advisory agent analyzes a business process and recommends automation opportunities; it does not execute the proposed business workflow.",
+    "status": "Developed and tested in Copilot Studio",
+    "url": "https://github.com/irelanbruce/AI-Business-Process-Analyzer",
+    "linkText": "View case study ↗"
+  },
+  {
+    "number": "02",
+    "title": "AI-Powered Portfolio Builder",
+    "description": "An AI-assisted portfolio website project. This first website version is in development; automated publishing and further quality checks remain future work.",
+    "status": "In development",
+    "url": "",
+    "linkText": ""
+  },
+  {
+    "number": "03",
+    "title": "AI Technology Risk Advisor",
+    "description": "Planned concept for assisting with technology-risk analysis and governance considerations. Not implemented or operational.",
+    "status": "Planned",
+    "url": "",
+    "linkText": ""
+  },
+  {
+    "number": "04",
+    "title": "AI Request Classification & Routing",
+    "description": "Planned concept for classifying and routing business requests. No automated request processing or routing is implemented.",
+    "status": "Planned",
+    "url": "",
+    "linkText": ""
+  }
+]
