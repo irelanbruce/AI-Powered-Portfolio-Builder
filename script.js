@@ -6,7 +6,7 @@
   if (!grid) return;
 
   const statusClass = (status) => {
-    if (/developed and tested/i.test(status)) return 'status-developed';
+    if (/developed and tested|implemented/i.test(status)) return 'status-developed';
     if (/in development/i.test(status)) return 'status-progress';
     return 'status-planned';
   };

@@ -1,10 +1,16 @@
 # Bruce Irelan — AI Automation Portfolio
 
-A responsive, static portfolio for Bruce Irelan, presenting practical AI exploration through the lens of 33 years in financial services, technology risk and governance, executive reporting supporting 13 CIOs, business analysis, and process improvement.
+A responsive, static portfolio for Bruce Irelan, presenting professional direction in AI transformation leadership through 33 years of financial-services experience, technology risk and governance, executive reporting supporting 13 CIOs, and financial planning across 11 Wells Fargo business lines.
 
 ## Business problem
 
 Organizations need to distinguish useful AI opportunities from automation claims that are premature, unsafe, or disconnected from real business processes. This portfolio demonstrates a business-first, risk-aware approach: describe the problem, show the evidence and current state, and make clear where a tool recommends an action versus actually executing it.
+
+## Professional positioning
+
+The portfolio positions Bruce Irelan for Director- and VP-level opportunities in AI strategy and business transformation. It presents AI transformation leadership as his professional direction, supported by established experience in technology risk, governance, business analysis, process improvement, executive reporting, program delivery, and stakeholder coordination. It does not claim that he previously held a formal AI Transformation executive position.
+
+His master's degree was completed in May 2026. Practical AI tools include Microsoft Copilot, Copilot Studio, GitHub Copilot, Python, and GitHub Actions.
 
 ## AI-assisted development approach
 
@@ -53,9 +59,8 @@ The workflow grants read-only repository contents access to validation and grant
 
 ## Current limitations
 
-- The site has not been deployed or tested in a live GitHub Pages environment.
-- Browser-level visual, mobile-device, screen-reader, and accessibility audits have not been performed here.
-- The portfolio builder itself is still in development; automated publishing and further quality checks are not implemented.
+- Live GitHub Pages deployment should be monitored after each future change.
+- Browser-level visual, mobile-device, screen-reader, and accessibility audits remain to be expanded.
 - The Technology Risk Advisor and Request Classification & Routing projects are planned concepts only.
 - The Business Process Analyzer recommends automation; it does not execute the proposed workflow.
 - Contact is through GitHub because no email address or contact form was provided.

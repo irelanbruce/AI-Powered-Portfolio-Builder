@@ -10,10 +10,10 @@
   {
     "number": "02",
     "title": "AI-Powered Portfolio Builder",
-    "description": "An AI-assisted portfolio website project. This first website version is in development; automated publishing and further quality checks remain future work.",
-    "status": "In development",
-    "url": "",
-    "linkText": ""
+    "description": "AI-assisted development of this responsive portfolio website, with automated required-file checks, JavaScript syntax validation, JSON structure validation, and GitHub Actions deployment.",
+    "status": "Implemented and publicly deployed",
+    "url": "https://irelanbruce.github.io/AI-Powered-Portfolio-Builder/",
+    "linkText": "Visit website ↗"
   },
   {
     "number": "03",
