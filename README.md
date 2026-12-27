@@ -45,9 +45,11 @@ Before a change is considered ready, check that:
 3. The browser console has no errors; test the project-loading fallback by temporarily making `projects.json` unavailable.
 4. No confidential employer information, credentials, or personal contact details have been added without approval.
 
-## Planned deployment architecture
+## Automated deployment architecture
 
-Deployment is not configured or performed. After reviewing the content and approving publication, the intended low-cost architecture is a public GitHub repository owned by `irelanbruce`, served as a static site by GitHub Pages over HTTPS. A project repository can publish from its main branch or a dedicated Pages workflow; a custom domain and CI workflow are optional future decisions. No repository has been published and no deployment has been triggered as part of this work.
+`.github/workflows/deploy.yml` publishes the static site to GitHub Pages after changes are pushed to `main`. The workflow creates `site-dist` and copies only `index.html`, `styles.css`, `script.js`, and `projects.json` into it. It checks that the source and staged files exist, rejects source symlinks, verifies the staged directory contains exactly those four files, checks JavaScript syntax with Node.js, and parses the project catalog as JSON. There is no separate build step or package dependency. The Pages artifact action uploads only `site-dist`; the root `.gitignore` keeps this generated directory out of normal Git additions.
+
+The workflow grants read-only repository contents access to validation and grants Pages write and OIDC token permissions only to the deployment job. To enable publishing, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**, then merge the workflow into `main`. A push to `main` will validate, stage, and deploy the allowlisted site. Deployment is not triggered as part of preparing this workflow.
 
 ## Current limitations
 

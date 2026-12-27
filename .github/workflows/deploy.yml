@@ -1,0 +1,65 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate website files
+        run: |
+          set -euo pipefail
+
+          for file in index.html styles.css script.js projects.json; do
+            if [[ ! -f "$file" || -L "$file" ]]; then
+              echo "::error::Required website file is missing: $file"
+              exit 1
+            fi
+          done
+
+          mkdir site-dist
+          cp -- index.html styles.css script.js projects.json site-dist/
+
+          for file in index.html styles.css script.js projects.json; do
+            if [[ ! -f "site-dist/$file" || -L "site-dist/$file" ]]; then
+              echo "::error::Required deployment file is missing: site-dist/$file"
+              exit 1
+            fi
+          done
+
+          if [[ "$(find site-dist -mindepth 1 -maxdepth 1 | wc -l)" -ne 4 ]]; then
+            echo "::error::site-dist must contain exactly the four allowlisted website files"
+            exit 1
+          fi
+
+          node --check site-dist/script.js
+          python3 -m json.tool site-dist/projects.json > /dev/null
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site-dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
