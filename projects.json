@@ -13,7 +13,9 @@
     "description": "AI-assisted development of this responsive portfolio website, with automated required-file checks, JavaScript syntax validation, JSON structure validation, and GitHub Actions deployment.",
     "status": "Implemented and publicly deployed",
     "url": "https://irelanbruce.github.io/AI-Powered-Portfolio-Builder/",
-    "linkText": "Visit website ↗"
+    "linkText": "Visit website ↗",
+    "caseStudyUrl": "https://github.com/irelanbruce/AI-Powered-Portfolio-Builder/blob/main/docs/CASE_STUDY.md",
+    "caseStudyLinkText": "View Case Study ↗"
   },
   {
     "number": "03",

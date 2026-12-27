@@ -70,6 +70,17 @@
       bottom.append(link);
     }
 
+    const caseStudyUrl = safeProjectUrl(project.caseStudyUrl);
+    if (caseStudyUrl) {
+      const link = document.createElement('a');
+      link.className = 'project-link';
+      link.href = caseStudyUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = typeof project.caseStudyLinkText === 'string' ? project.caseStudyLinkText : 'View Case Study ↗';
+      bottom.append(link);
+    }
+
     card.append(meta, heading, summary, bottom);
     return card;
   };
