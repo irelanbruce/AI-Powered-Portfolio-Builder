@@ -197,10 +197,26 @@ h1 { max-width: 720px; margin: 24px 0 17px; font-size: clamp(52px, 7.3vw, 88px);
 .panel-focus { position: relative; z-index: 1; margin: 24px 0; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.8; }
 
 .employer-timeline { display: grid; gap: 11px; margin: 38px 0 0; padding: 0; list-style: none; }
-.employer-entry { display: grid; grid-template-columns: minmax(140px, .35fr) minmax(0, 1fr); align-items: center; gap: 24px; min-height: 70px; padding: 16px 22px; border: 1px solid var(--line); border-left: 2px solid rgb(115 224 195 / 45%); border-radius: 5px; background: linear-gradient(145deg, rgb(26 42 61 / 82%), rgb(19 31 47 / 86%)); }
+.employer-entry { min-width: 0; }
+.employer-card { border: 1px solid var(--line); border-left: 2px solid rgb(115 224 195 / 45%); border-radius: 5px; background: linear-gradient(145deg, rgb(26 42 61 / 82%), rgb(19 31 47 / 86%)); }
+.employer-card[open] { border-color: rgb(115 224 195 / 42%); border-left-color: var(--accent); }
+.employer-summary { display: grid; grid-template-columns: minmax(140px, .35fr) minmax(0, 1fr); grid-template-areas: "dates name" "assignment position" "assignment brief" ". toggle"; align-items: start; gap: 5px 24px; min-height: 70px; padding: 17px 22px; cursor: pointer; list-style: none; }
+.employer-summary::-webkit-details-marker, .employer-summary::marker { display: none; content: ''; }
+.employer-summary:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 .employer-dates { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
-.employer-entry h3 { margin: 0; color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.025em; line-height: 1.4; }
-.employer-entry-current { border-left-color: var(--accent); }
+.employer-summary .employer-dates { grid-area: dates; }
+.employer-name { grid-area: name; color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.025em; line-height: 1.4; }
+.employer-assignment { grid-area: assignment; align-self: center; justify-self: start; max-width: 100%; padding: 6px 8px; border: 1px solid rgb(115 224 195 / 25%); border-radius: 3px; color: #c8d8d5; font-size: 9px; font-weight: 600; line-height: 1.5; }
+.employer-position { grid-area: position; color: #d3ddd8; font-size: 12px; font-weight: 600; }
+.employer-brief { grid-area: brief; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.story-toggle { grid-area: toggle; align-self: end; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.story-toggle-close, .employer-card[open] .story-toggle-open { display: none; }
+.employer-card[open] .story-toggle-close { display: inline; }
+.employer-story { max-width: 820px; margin: 0 22px; padding: 20px 0 5px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.8; }
+.employer-story p { margin: 0 0 14px; }
+.employer-story .career-significance { margin: 20px 0 0; padding-top: 15px; border-top: 1px solid var(--line); color: var(--ink); }
+.career-significance strong { color: var(--accent); }
+.employer-entry-current .employer-card { border-left-color: var(--accent); }
 
 .transformation-section { padding-block: 96px 104px; border-block: 1px solid var(--line); background: var(--canvas-deep); }
 .transformation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin-top: 38px; }
@@ -217,8 +233,10 @@ h1 { max-width: 720px; margin: 24px 0 17px; font-size: clamp(52px, 7.3vw, 88px);
 
 @media (max-width: 620px) {
   .employer-timeline { gap: 9px; margin-top: 26px; }
-  .employer-entry { grid-template-columns: 1fr; gap: 5px; min-height: 0; padding: 17px 19px; }
-  .employer-entry h3 { font-size: 16px; }
+  .employer-summary { grid-template-columns: 1fr; grid-template-areas: "dates" "name" "assignment" "position" "brief" "toggle"; gap: 7px; min-height: 0; padding: 17px 19px; }
+  .employer-name { font-size: 16px; }
+  .employer-assignment { margin-top: 1px; }
+  .employer-story { margin-inline: 19px; padding-top: 17px; font-size: 12px; }
   .transformation-grid { grid-template-columns: 1fr; }
   .transformation-card { min-height: auto; padding: 23px; }
 }
