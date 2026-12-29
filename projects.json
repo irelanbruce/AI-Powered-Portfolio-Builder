@@ -32,5 +32,15 @@
     "status": "Planned",
     "url": "",
     "linkText": ""
+  },
+  {
+    "number": "05",
+    "title": "Secure Your SHIoT",
+    "description": "AI-assisted cybersecurity operations toolkit featuring 18 operational runbooks, Python automation, automated testing, and a locally tested OpenAI integration with mandatory human oversight. The static public demonstration is separate from the locally tested AI integration.",
+    "status": "Working Prototype",
+    "url": "https://irelanbruce.github.io/Secure-Your-SHIoT/",
+    "linkText": "Live Demo",
+    "caseStudyUrl": "https://github.com/irelanbruce/Secure-Your-SHIoT",
+    "caseStudyLinkText": "View GitHub Repository"
   }
 ]
