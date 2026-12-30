@@ -1,12 +1,26 @@
 (() => {
   const year = document.getElementById('year');
-  const grid = document.getElementById('project-grid');
+  const featuredGrid = document.getElementById('featured-project-grid');
+  const futureGrid = document.getElementById('future-project-grid');
 
   if (year) year.textContent = String(new Date().getFullYear());
-  if (!grid) return;
+  if (!featuredGrid || !futureGrid) return;
+
+  document.querySelectorAll('.transformation-explore').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const target = document.querySelector(link.hash);
+      if (!target) return;
+      event.preventDefault();
+      const details = target.querySelector('.employer-card');
+      if (details) details.open = true;
+      const story = details?.querySelector('.employer-story');
+      (story || target).scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      if (details) details.querySelector('.employer-summary')?.focus({ preventScroll: true });
+    });
+  });
 
   const statusClass = (status) => {
-    if (/developed and tested|implemented/i.test(status)) return 'status-developed';
+    if (/working prototype|developed and tested|implemented/i.test(status)) return 'status-developed';
     if (/in development/i.test(status)) return 'status-progress';
     return 'status-planned';
   };
@@ -23,7 +37,7 @@
 
   const renderProject = (project) => {
     if (!project || typeof project !== 'object') return null;
-    const { number, title, description, status } = project;
+    const { number, title, subtitle, description, status } = project;
     if (![number, title, description, status].every((value) => typeof value === 'string')) return null;
 
     const card = document.createElement('article');
@@ -43,6 +57,15 @@
 
     const heading = document.createElement('h3');
     heading.textContent = title;
+
+    if (typeof subtitle === 'string' && subtitle.length > 0) {
+      const subtitleElement = document.createElement('p');
+      subtitleElement.className = 'project-subtitle';
+      subtitleElement.textContent = subtitle;
+      card.append(heading, subtitleElement);
+    } else {
+      card.append(heading);
+    }
 
     const summary = document.createElement('p');
     summary.className = 'project-description';
@@ -81,7 +104,7 @@
       bottom.append(link);
     }
 
-    card.append(meta, heading, summary, bottom);
+    card.append(summary, bottom);
     return card;
   };
 
@@ -92,15 +115,31 @@
     })
     .then((projects) => {
       if (!Array.isArray(projects)) throw new Error('Project catalog must be a list.');
-      const cards = projects.map(renderProject).filter(Boolean);
-      if (cards.length === 0) throw new Error('Project catalog contains no valid entries.');
-      grid.replaceChildren(...cards);
+      const featuredNumbers = new Set(['01', '02', '05']);
+      const futureNumbers = new Set(['03', '04']);
+      const featuredCards = projects
+        .filter((project) => project && featuredNumbers.has(project.number))
+        .map(renderProject)
+        .filter(Boolean);
+      const futureCards = projects
+        .filter((project) => project && futureNumbers.has(project.number))
+        .map(renderProject)
+        .filter(Boolean);
+      if (featuredCards.length !== 3 || futureCards.length !== 2) {
+        throw new Error('Project catalog does not contain the expected featured and future initiatives.');
+      }
+      featuredGrid.replaceChildren(...featuredCards);
+      futureGrid.replaceChildren(...futureCards);
     })
     .catch(() => {
       const message = document.createElement('p');
       message.className = 'load-message';
       message.textContent = 'Project information is temporarily unavailable. Please try again later.';
-      grid.replaceChildren(message);
+      featuredGrid.replaceChildren(message);
+      futureGrid.replaceChildren(message);
     })
-    .finally(() => grid.setAttribute('aria-busy', 'false'));
+    .finally(() => {
+      featuredGrid.setAttribute('aria-busy', 'false');
+      futureGrid.setAttribute('aria-busy', 'false');
+    });
 })();
