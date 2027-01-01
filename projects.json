@@ -6,7 +6,9 @@
     "businessValue": "Demonstrates how AI-assisted process analysis can help identify workflow inefficiencies, organize improvement opportunities, and produce recommendations for human review.",
     "status": "Developed and tested in Copilot Studio",
     "url": "https://github.com/irelanbruce/AI-Business-Process-Analyzer",
-    "linkText": "View project and case study ↗"
+    "linkText": "View project and case study ↗",
+    "liveDemoUrl": "https://ai-process-advisor.replit.app/",
+    "liveDemoLinkText": "Launch Live AI Demo ↗"
   },
   {
     "number": "02",

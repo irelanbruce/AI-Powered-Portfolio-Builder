@@ -113,6 +113,17 @@
       bottom.append(link);
     }
 
+    const liveDemoUrl = safeProjectUrl(project.liveDemoUrl);
+    if (liveDemoUrl) {
+      const link = document.createElement('a');
+      link.className = 'button button-outline';
+      link.href = liveDemoUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = typeof project.liveDemoLinkText === 'string' ? project.liveDemoLinkText : 'Launch Live AI Demo ↗';
+      bottom.append(link);
+    }
+
     card.append(bottom);
     return card;
   };
