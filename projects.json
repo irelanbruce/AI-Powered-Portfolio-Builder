@@ -13,11 +13,14 @@
   {
     "number": "02",
     "title": "AI Technology Risk Advisor",
-    "description": "Planned concept for assisting with technology-risk analysis and governance considerations. Not implemented or operational.",
+    "description": "A live, interactive AI application that evaluates hypothetical technology risks, identifies potential control gaps, prioritizes remediation opportunities, and generates executive-ready assessments for human review.",
     "businessValue": "Demonstrates how AI-assisted analysis can help organizations evaluate technology risks, identify potential control gaps, and organize remediation recommendations for human review.",
-    "status": "Planned",
+    "status": "Implemented and publicly deployed",
+    "classification": "Featured Projects",
     "url": "",
-    "linkText": ""
+    "linkText": "",
+    "liveDemoUrl": "https://ai-technology-risk-advisor.replit.app/",
+    "liveDemoLinkText": "Launch Live AI Demo ↗"
   },
   {
     "number": "03",

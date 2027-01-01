@@ -138,14 +138,14 @@
       const featuredNumbers = new Set(['01', '09', '10']);
       const futureNumbers = new Set(['02', '03', '04', '05', '06', '07', '08']);
       const featuredCards = projects
-        .filter((project) => project && featuredNumbers.has(project.number))
+        .filter((project) => project && (featuredNumbers.has(project.number) || project.classification === 'Featured Projects'))
         .map(renderProject)
         .filter(Boolean);
       const futureCards = projects
-        .filter((project) => project && futureNumbers.has(project.number))
+        .filter((project) => project && futureNumbers.has(project.number) && project.classification !== 'Featured Projects')
         .map(renderProject)
         .filter(Boolean);
-      if (featuredCards.length !== 3 || futureCards.length !== 7) {
+      if (featuredCards.length !== 4 || futureCards.length !== 6) {
         throw new Error('Project catalog does not contain the expected featured and future initiatives.');
       }
       featuredGrid.replaceChildren(...featuredCards);
