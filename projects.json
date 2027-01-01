@@ -3,12 +3,76 @@
     "number": "01",
     "title": "AI Business Process Analyzer",
     "description": "Developed and tested in Copilot Studio. The advisory agent analyzes a business process and recommends automation opportunities; it does not execute the proposed business workflow.",
+    "businessValue": "Demonstrates how AI-assisted process analysis can help identify workflow inefficiencies, organize improvement opportunities, and produce recommendations for human review.",
     "status": "Developed and tested in Copilot Studio",
     "url": "https://github.com/irelanbruce/AI-Business-Process-Analyzer",
-    "linkText": "View case study ↗"
+    "linkText": "View project and case study ↗"
   },
   {
     "number": "02",
+    "title": "AI Technology Risk Advisor",
+    "description": "Planned concept for assisting with technology-risk analysis and governance considerations. Not implemented or operational.",
+    "businessValue": "Demonstrates how AI-assisted analysis can help organizations evaluate technology risks, identify potential control gaps, and organize remediation recommendations for human review.",
+    "status": "Planned",
+    "url": "",
+    "linkText": ""
+  },
+  {
+    "number": "03",
+    "title": "AI Request Classification & Routing",
+    "description": "Planned concept for classifying and routing business requests. No automated request processing or routing is implemented.",
+    "businessValue": "Demonstrates how AI-assisted classification can help organizations categorize incoming business requests, identify appropriate handling paths, and recommend routing decisions for human review.",
+    "status": "Planned",
+    "url": "",
+    "linkText": ""
+  },
+  {
+    "number": "04",
+    "title": "AI Data Quality Analyst",
+    "description": "Planned concept for identifying data-quality issues and recommending corrective actions. Not implemented or operational.",
+    "businessValue": "Demonstrates how AI-assisted data analysis can help organizations identify missing information, inconsistent records, and potential data-quality issues while recommending corrective actions for human review.",
+    "status": "Planned",
+    "url": "",
+    "linkText": ""
+  },
+  {
+    "number": "05",
+    "title": "AI ServiceNow Incident Triage",
+    "description": "Planned concept for categorizing incidents and recommending triage and escalation paths. Not implemented or operational.",
+    "businessValue": "Demonstrates how AI-assisted incident analysis can help IT service teams categorize incidents, identify potential priorities, and recommend appropriate triage and escalation paths for human review.",
+    "status": "Planned",
+    "url": "",
+    "linkText": ""
+  },
+  {
+    "number": "06",
+    "title": "AI Jira Risk and Remediation Tracker",
+    "description": "Planned concept for organizing remediation activities and tracking unresolved risk items. Not implemented or operational.",
+    "businessValue": "Demonstrates how AI-assisted risk tracking can help organizations organize remediation activities, identify overdue or unresolved risk items, and recommend follow-up actions for human review.",
+    "status": "Planned",
+    "url": "",
+    "linkText": ""
+  },
+  {
+    "number": "07",
+    "title": "AI Risk Reporting Assistant",
+    "description": "Planned concept for consolidating risk information and preparing summaries for leadership review. Not implemented or operational.",
+    "businessValue": "Demonstrates how AI-assisted reporting can help organizations consolidate risk information, identify emerging trends, and prepare clear, actionable summaries for leadership review.",
+    "status": "Planned",
+    "url": "",
+    "linkText": ""
+  },
+  {
+    "number": "08",
+    "title": "Autonomous Business Process Agent",
+    "description": "Planned concept for coordinating multistep business workflows with human approval for consequential actions. Not implemented or operational.",
+    "businessValue": "Explores how AI agents can coordinate multistep business workflows, analyze information, recommend decisions, and automate routine activities while requiring human approval for consequential actions.",
+    "status": "Planned",
+    "url": "",
+    "linkText": ""
+  },
+  {
+    "number": "09",
     "title": "AI-Powered Portfolio Builder",
     "description": "AI-assisted development of this responsive portfolio website, with automated required-file checks, JavaScript syntax validation, JSON structure validation, and GitHub Actions deployment.",
     "status": "Implemented and publicly deployed",
@@ -18,27 +82,11 @@
     "caseStudyLinkText": "View Case Study ↗"
   },
   {
-    "number": "03",
-    "title": "AI Technology Risk Advisor",
-    "description": "Planned concept for assisting with technology-risk analysis and governance considerations. Not implemented or operational.",
-    "status": "Planned",
-    "url": "",
-    "linkText": ""
-  },
-  {
-    "number": "04",
-    "title": "AI Request Classification & Routing",
-    "description": "Planned concept for classifying and routing business requests. No automated request processing or routing is implemented.",
-    "status": "Planned",
-    "url": "",
-    "linkText": ""
-  },
-  {
-    "number": "05",
+    "number": "10",
     "title": "Secure Your SHIoT",
     "subtitle": "Smart Home Internet of Things (SHIoT)",
-    "description": "AI-assisted cybersecurity operations toolkit featuring 18 operational runbooks, Python automation, automated testing, and a locally tested OpenAI integration with mandatory human oversight. The static public demonstration is separate from the locally tested AI integration.",
-    "status": "Working Prototype",
+    "description": "An AI-assisted cybersecurity education toolkit featuring 18 runbooks, Python automation, and an interactive public demonstration. Generative AI integration has been tested locally; the public demonstration uses predefined scenarios rather than live AI inference.",
+    "status": "Working Toolkit + Interactive Demo",
     "url": "https://irelanbruce.github.io/Secure-Your-SHIoT/",
     "linkText": "Live Demo",
     "caseStudyUrl": "https://github.com/irelanbruce/Secure-Your-SHIoT",

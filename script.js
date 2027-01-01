@@ -20,7 +20,7 @@
   });
 
   const statusClass = (status) => {
-    if (/working prototype|developed and tested|implemented/i.test(status)) return 'status-developed';
+    if (/working toolkit|working prototype|developed and tested|implemented/i.test(status)) return 'status-developed';
     if (/in development/i.test(status)) return 'status-progress';
     return 'status-planned';
   };
@@ -37,7 +37,7 @@
 
   const renderProject = (project) => {
     if (!project || typeof project !== 'object') return null;
-    const { number, title, subtitle, description, status } = project;
+    const { number, title, subtitle, description, businessValue, status } = project;
     if (![number, title, description, status].every((value) => typeof value === 'string')) return null;
 
     const card = document.createElement('article');
@@ -70,6 +70,15 @@
     const summary = document.createElement('p');
     summary.className = 'project-description';
     summary.textContent = description;
+
+    if (typeof businessValue === 'string' && businessValue.length > 0) {
+      const value = document.createElement('p');
+      value.className = 'project-business-value';
+      value.textContent = businessValue;
+      card.append(summary, value);
+    } else {
+      card.append(summary);
+    }
 
     const bottom = document.createElement('div');
     bottom.className = 'project-bottom';
@@ -104,7 +113,7 @@
       bottom.append(link);
     }
 
-    card.append(summary, bottom);
+    card.append(bottom);
     return card;
   };
 
@@ -115,8 +124,8 @@
     })
     .then((projects) => {
       if (!Array.isArray(projects)) throw new Error('Project catalog must be a list.');
-      const featuredNumbers = new Set(['01', '02', '05']);
-      const futureNumbers = new Set(['03', '04']);
+      const featuredNumbers = new Set(['01', '09', '10']);
+      const futureNumbers = new Set(['02', '03', '04', '05', '06', '07', '08']);
       const featuredCards = projects
         .filter((project) => project && featuredNumbers.has(project.number))
         .map(renderProject)
@@ -125,7 +134,7 @@
         .filter((project) => project && futureNumbers.has(project.number))
         .map(renderProject)
         .filter(Boolean);
-      if (featuredCards.length !== 3 || futureCards.length !== 2) {
+      if (featuredCards.length !== 3 || futureCards.length !== 7) {
         throw new Error('Project catalog does not contain the expected featured and future initiatives.');
       }
       featuredGrid.replaceChildren(...featuredCards);
